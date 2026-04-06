@@ -1,0 +1,346 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500;600&family=Figtree:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-base:        #f0eeea;
+    --bg-surface:     #e6e3dd;
+    --bg-card:        #faf9f7;
+    --bg-elevated:    #ffffff;
+    --text-primary:   #0d0d0d;
+    --text-secondary: #6b6560;
+    --text-muted:     #a09890;
+    --border:         #d4d0c8;
+    --border-strong:  #b8b3a8;
+    --accent:         #0077ee;
+    --accent-dim:     rgba(0,119,238,0.1);
+    --accent-glow:    rgba(0,119,238,0.22);
+    --positive:       #00a86b;
+    --positive-dim:   rgba(0,168,107,0.1);
+    --negative:       #e02d4a;
+    --negative-dim:   rgba(224,45,74,0.08);
+    --warning:        #e07a00;
+    --sidebar-w:      240px;
+    --sidebar-col:    64px;
+    --header-h:       56px;
+  }
+
+  .dark {
+    --bg-base:        #080810;
+    --bg-surface:     #0e0e1a;
+    --bg-card:        #13131f;
+    --bg-elevated:    #1a1a2a;
+    --text-primary:   #ededf5;
+    --text-secondary: #8585a0;
+    --text-muted:     #44445a;
+    --border:         #20202e;
+    --border-strong:  #30304a;
+    --accent:         #00d4ff;
+    --accent-dim:     rgba(0,212,255,0.09);
+    --accent-glow:    rgba(0,212,255,0.18);
+    --positive:       #00e599;
+    --positive-dim:   rgba(0,229,153,0.09);
+    --negative:       #ff4d6a;
+    --negative-dim:   rgba(255,77,106,0.09);
+    --warning:        #ffaa00;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: 14px; }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Figtree', system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  *::-webkit-scrollbar { width: 4px; height: 4px; }
+  *::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+}
+
+@layer components {
+
+  /* ─── Fonts ─── */
+  .font-display { font-family: 'Syne', sans-serif; }
+  .font-mono    { font-family: 'IBM Plex Mono', monospace; }
+
+  /* ─── Cards ─── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .card-interactive {
+    transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+  }
+  .card-interactive:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-glow), 0 6px 24px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+  }
+
+  /* ─── Sidebar ─── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.22s cubic-bezier(0.4,0,0.2,1);
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 30;
+    height: 100%;
+  }
+  .sidebar.collapsed { width: var(--sidebar-col); }
+
+  .sidebar-label {
+    opacity: 1;
+    max-width: 180px;
+    transition: opacity 0.15s ease, max-width 0.22s ease;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .sidebar.collapsed .sidebar-label {
+    opacity: 0;
+    max-width: 0;
+  }
+
+  .sidebar-section-title {
+    transition: opacity 0.15s ease, max-width 0.22s ease;
+    max-width: 180px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .sidebar.collapsed .sidebar-section-title { opacity: 0; max-width: 0; }
+
+  /* ─── Nav items ─── */
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.14s ease;
+    border: 1px solid transparent;
+    font-family: 'Figtree', sans-serif;
+    text-align: left;
+    width: 100%;
+    background: none;
+  }
+  .nav-item:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border);
+  }
+  .nav-item.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  .sidebar.collapsed .nav-item { justify-content: center; padding: 8px; }
+
+  /* ─── Top header ─── */
+  .top-header {
+    height: var(--header-h);
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 12px;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+
+  /* ─── Buttons ─── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    font-family: 'Figtree', sans-serif;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    outline: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .dark .btn-primary { color: #000; }
+  .btn-primary:hover { filter: brightness(1.1); box-shadow: 0 0 16px var(--accent-glow); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: var(--border);
+  }
+  .btn-outline:hover { background: var(--bg-elevated); color: var(--text-primary); border-color: var(--border-strong); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 7px;
+  }
+  .btn-ghost:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+  /* ─── Inputs ─── */
+  .input {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-family: 'Figtree', sans-serif;
+    outline: none;
+    transition: border-color 0.14s, box-shadow 0.14s;
+    width: 100%;
+  }
+  .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+  .input::placeholder { color: var(--text-muted); }
+
+  /* ─── Badges ─── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.04em;
+    border: 1px solid;
+  }
+  .badge-income  { background: var(--positive-dim); color: var(--positive); border-color: color-mix(in srgb, var(--positive) 30%, transparent); }
+  .badge-expense { background: var(--negative-dim); color: var(--negative); border-color: color-mix(in srgb, var(--negative) 25%, transparent); }
+  .badge-neutral { background: var(--bg-elevated);  color: var(--text-secondary); border-color: var(--border); }
+  .badge-accent  { background: var(--accent-dim);   color: var(--accent); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+
+  /* ─── Stat numbers ─── */
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .amount { font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
+  .amount-pos { color: var(--positive); }
+  .amount-neg { color: var(--negative); }
+
+  /* ─── Section label ─── */
+  .section-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ─── Tab strip ─── */
+  .tab-strip {
+    display: flex;
+    gap: 2px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .tab-item {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    color: var(--text-secondary);
+    font-family: 'IBM Plex Mono', monospace;
+    border: none;
+    background: none;
+  }
+  .tab-item.active { background: var(--bg-elevated); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+  .tab-item:not(.active):hover { color: var(--text-primary); }
+
+  /* ─── Progress ─── */
+  .progress-track { height: 4px; background: var(--bg-surface); border-radius: 2px; overflow: hidden; }
+  .progress-fill  { height: 100%; border-radius: 2px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+
+  /* ─── Modal ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.18s ease both;
+  }
+  .modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%; max-width: 440px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+    animation: fadeSlideUp 0.22s ease both;
+  }
+
+  /* ─── Chart tooltip ─── */
+  .chart-tooltip {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  }
+
+  /* ─── Live dot ─── */
+  .live-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--positive);
+    box-shadow: 0 0 0 0 var(--positive-dim);
+    animation: pulse-ring 2s ease-in-out infinite;
+  }
+
+  /* ─── Animations ─── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--positive) 40%, transparent); }
+    70%  { box-shadow: 0 0 0 6px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+
+  .anim-1 { animation: fadeSlideUp 0.32s ease both 0.04s; }
+  .anim-2 { animation: fadeSlideUp 0.32s ease both 0.08s; }
+  .anim-3 { animation: fadeSlideUp 0.32s ease both 0.12s; }
+  .anim-4 { animation: fadeSlideUp 0.32s ease both 0.16s; }
+  .anim-5 { animation: fadeSlideUp 0.32s ease both 0.20s; }
+  .anim-6 { animation: fadeSlideUp 0.32s ease both 0.24s; }
+}
